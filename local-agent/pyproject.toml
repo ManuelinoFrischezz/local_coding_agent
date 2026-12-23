@@ -1,0 +1,23 @@
+[project]
+name = "local-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Berna", email = "federicobernardini98@gmail.com" }
+]
+requires-python = ">=3.10"
+dependencies = [
+    "langchain>=1.4.10",
+    "langchain-mcp-adapters>=0.3.2",
+    "langchain-ollama>=1.1.0",
+    "langgraph>=1.2.25",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+local-agent = "local_agent:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
