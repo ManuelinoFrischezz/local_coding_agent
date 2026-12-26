@@ -1,0 +1,12 @@
+[
+  {
+    "label": "Debug local-agent",
+    "adapter": "Debugpy",
+    "request": "launch",
+    "module": "local_agent.cli",
+    "python": "$ZED_WORKTREE_ROOT/.venv/bin/python",
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "console": "integratedTerminal",
+    "justMyCode": false
+  }
+]
