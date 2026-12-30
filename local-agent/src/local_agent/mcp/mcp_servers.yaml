@@ -1,0 +1,21 @@
+filesystem:
+  description: Leggere, cercare e modificare i file del progetto
+  command: npx
+  args: ["-y", "@modelcontextprotocol/server-filesystem@2.4.1", "{workspace}"]
+  tools: [read_text_file, list_directory, search_files, write_file, edit_file]
+  auto_approve: [read_text_file, list_directory, search_files]
+
+git:
+  description: Vedere modifiche e cronologia git
+  command: uvx
+  args: ["mcp-server-git@2026.11.27", "--repository", "{workspace}"]
+  tools: [git_status, git_diff_unstaged, git_diff_staged, git_log]
+  auto_approve: [git_status, git_diff_unstaged, git_diff_staged, git_log]
+  requires: .git
+
+web:
+  description: Cercare informazioni aggiornate sul web e leggere pagine
+  command: uvx
+  args: ["duckduckgo-mcp-server"]
+  tools: [search, fetch_content]
+  auto_approve: []
