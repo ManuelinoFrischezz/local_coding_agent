@@ -13,6 +13,7 @@ dependencies = [
     "langchain-ollama>=1.1.0",
     "langgraph>=1.2.25",
     "python-dotenv>=1.2.4",
+    "typer>=0.34.0",
 ]
 
 [project.scripts]

@@ -1,10 +1,8 @@
 import asyncio
 
-from langgraph.types import Command
+import typer
 
-from local_agent.agent import build_agent
-from local_agent.mcp import load_servers
-
+app = typer.Typer(no_args_is_help=True)
 
 async def chat() -> None:
     """
@@ -17,6 +15,13 @@ async def chat() -> None:
     Returns:
         None
     """
+    # Lazy import
+    from langgraph.types import Command
+
+    from local_agent.agent import build_agent
+    from local_agent.mcp import load_servers
+
+
     # Initialize the local agent with all loaded MCP servers
     agent = build_agent(await load_servers())
 
@@ -43,24 +48,26 @@ async def chat() -> None:
                 Command(resume={"decisions": decisions}), config
             )
             # Log all tool calls made during this interrupted process for transparency
-            for message in out["messages"]:
-                for call in getattr(message, "tool_calls", []):
-                    print(f"[tool] {call['name']} {call['args']}")
+        for message in out["messages"]:
+            for call in getattr(message, "tool_calls", []):
+                print(f"[tool] {call['name']} {call['args']}")
         # Print the final response from the agent
         print(out["messages"][-1].content)
 
 
-def main() -> None:
-    """
-    Entry point for the CLI application.
+@app.callback()
+def root() -> None:
+    """Local coding agent."""
 
-    Runs the chat loop as an async task using asyncio.
 
-    Returns:
-        None
-    """
-    # Start the chat loop as an async task
+@app.command()
+def run() -> None:
+    """Starts the chat in the local folder."""
     asyncio.run(chat())
+
+
+def main() -> None:
+    app()
 
 
 if __name__ == "__main__":
