@@ -18,6 +18,8 @@ load_dotenv(CONFIG_FILE)
 # Default Ollama model name for the agent
 MODEL_NAME = os.getenv("MODEL_NAME", "deepseek-r1:8b")
 
+REASONING = os.getenv("REASONING", "false") == "true"
+
 # Context window size for the LLM (number of tokens)
 NUM_CTX = int(os.getenv("NUM_CTX", "16384"))
 

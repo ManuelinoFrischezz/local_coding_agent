@@ -6,6 +6,8 @@ dynamic tool management through the DynamicTools middleware class.
 """
 
 import yaml
+import typer
+import asyncio
 from pathlib import Path
 
 from langchain.tools import tool
@@ -52,7 +54,18 @@ async def load_servers() -> dict:
         }})
 
         # Fetch all available tools from the server
-        tools = [t for t in await client.get_tools() if t.name in cfg["tools"]]
+        try:
+            all_tools = await asyncio.wait_for(client.get_tools(), timeout=60)
+        except Exception as error:
+            typer.secho(
+                f"Warning: server MCP '{name}' non disponibile "
+                f"({type(error).__name__}), continuo senza.",
+                fg=typer.colors.YELLOW,
+                err=True,
+            )
+            continue
+
+        tools = [t for t in all_tools if t.name in cfg["tools"]]
 
         # Configure each tool to handle errors properly
         for t in tools:
